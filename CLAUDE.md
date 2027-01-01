@@ -14,6 +14,8 @@ services.html           — "Our Services" sub-page (linked from About Us)
 event-prh-grazing-table.html  — Event detail: PRH grazing table
 event-table-of-love.html      — Event detail: Table of Love (Cumin Co.)
 event-nuuk-popup.html         — Event detail: Modern Bengali Table (Nuuk)
+event-streets-of-kolkata.html — Event detail: Streets of Kolkata (Chef Subhojit Sen)
+event-legacy-spread.html      — Event detail: The Legacy Spread (P•TAL)
 partials/header.html    — SHARED nav (desktop + mobile) — single source of truth
 partials/footer.html    — SHARED footer — single source of truth
 assets/css/style.css    — all styles
@@ -36,7 +38,7 @@ CLAUDE.md               — this file
 | Hero | `#home` | saffron |
 | Statement band | — | indigo |
 | Supper Club | `#supper-club` | white/saffron |
-| Events (`#events`, inside Supper Club): Event Highlights — 3 cards linking to event detail pages — + Upcoming Events (IG / mailing-list note) | `#events` | inside Supper Club |
+| Events (`#events`, inside Supper Club): Event Highlights — horizontally scrolling row of cards (newest first) linking to event detail pages — + Upcoming Events (IG / mailing-list note) | `#events` | inside Supper Club |
 | Press & Recognition | `#press` | `#0f0a1e` near-black |
 | Meet the Host (nav: "Host") | `#meet` | red |
 | More About Us (nav: "About Us"; 3 cards — Meet the Team / Our Services / Logo Story) | `#team` | saffron |
@@ -69,7 +71,7 @@ Montserrat (headings, labels, nav) + Nunito (body) via Google Fonts.
   → `.event-title` → `.event-hero-img` (3:2) → writeup with `.event-subhead` headings
   → `.gallery-grid` of square `<img>` → optional `.event-partner-list`.
 - Event photos live in `assets/images/events/<slug>/NN.jpg` (optimised, ≤1400px). Card images on
-  the index Event Highlights use the same files.
+  the index Event Highlights use the same files. Events without photos use the `.event-cover` text cover.
 - Every page carries full SEO/GEO meta: canonical, Open Graph, Twitter card, `geo.*` tags, and
   JSON-LD (FoodEstablishment on home; Article + BreadcrumbList on event pages; Service + Breadcrumb
   on services). Canonical host is `toonikaguha.com` — keep new URLs on that host.
