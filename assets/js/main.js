@@ -62,14 +62,13 @@ function initReveal() {
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 }
 
-// ── PARTNER LOGO TICKER ──
+// ── LOGO TICKERS (Press + Partners) ──
 // The CSS marquee translates the track by -50%, so the logo set must appear
 // twice. Clone it once at runtime (keeps the HTML to a single set). Skipped
 // when the user prefers reduced motion (the CSS falls back to a static wrap).
-function initTicker() {
-  const ticker = document.querySelector('.logo-ticker');
-  const track = ticker && ticker.querySelector('.logo-track');
-  if (!ticker || !track) return;
+function initTicker(ticker) {
+  const track = ticker.querySelector('.logo-track');
+  if (!track) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // Duplicate the logo set once for a seamless -50% loop.
@@ -120,6 +119,6 @@ function initSmoothScroll() {
   ]);
   initNav();
   initReveal();
-  initTicker();
+  document.querySelectorAll('.logo-ticker').forEach(initTicker);
   initSmoothScroll();
 })();
