@@ -20,7 +20,7 @@ assets/css/style.css    — all styles
 assets/js/main.js       — injects partials, then wires nav / reveal / smooth-scroll / logo ticker
 assets/images/          — logo-black.png, logo-white.svg,
                           experience-1..3.jpg (Supper Club), host.jpg (Meet the Host),
-                          food-plating.jpg (Beyond the Table), partners/ (25 logos)
+                          food-plating.jpg (Beyond the Table), partners/ (28 logos)
 sitemap.xml
 robots.txt
 site.webmanifest
