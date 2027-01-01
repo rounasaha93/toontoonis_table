@@ -90,6 +90,34 @@ function initTicker(ticker) {
   }
 }
 
+// ── EVENT HIGHLIGHTS SCROLLER ──
+// Arrow buttons for the scrollable article row. They stay hidden when every
+// card already fits, and disable at either end.
+function initHighlights() {
+  const row = document.getElementById('highlight-scroller');
+  const nav = document.querySelector('.highlight-nav');
+  if (!row || !nav) return;
+  const buttons = [...nav.querySelectorAll('.highlight-btn')];
+
+  const update = () => {
+    const max = row.scrollWidth - row.clientWidth;
+    nav.hidden = max <= 4;
+    buttons.forEach(b => {
+      b.disabled = b.dataset.dir === '1' ? row.scrollLeft >= max - 4 : row.scrollLeft <= 4;
+    });
+  };
+
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const card = row.querySelector('.highlight-card');
+    const step = card.offsetWidth + parseFloat(getComputedStyle(row).columnGap);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollBy({ left: step * Number(b.dataset.dir), behavior: calm ? 'auto' : 'smooth' });
+  }));
+  row.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 // ── SMOOTH SCROLL FOR IN-PAGE ANCHOR LINKS ──
 // Handles both plain "#id" links and root-relative "/#id" nav links. A link is
 // smooth-scrolled only when it targets a hash on the *current* page; otherwise
@@ -120,5 +148,6 @@ function initSmoothScroll() {
   initNav();
   initReveal();
   document.querySelectorAll('.logo-ticker').forEach(initTicker);
+  initHighlights();
   initSmoothScroll();
 })();

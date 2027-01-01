@@ -621,9 +621,47 @@ footer {
 
 /* ── EVENT HIGHLIGHTS (cards on index) ── */
 .events-subhead { margin-top: 5rem; }
-.highlight-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+/* Horizontally scrolling row. The next card peeks in to hint at more.
+   Padding/negative margin leave room for the card hover lift and shadow. */
+.highlight-header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+  margin-bottom: 2rem;
 }
+.highlight-nav { display: flex; gap: 0.6rem; flex: none; }
+.highlight-nav[hidden] { display: none; }
+.highlight-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 2px solid var(--indigo); background: var(--indigo); color: var(--white);
+  cursor: pointer; transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.highlight-btn:hover:not(:disabled) { background: transparent; color: var(--indigo); }
+.highlight-btn:disabled { opacity: 0.3; cursor: default; }
+.highlight-grid {
+  --gap: 2rem;
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 3.25);
+  gap: var(--gap);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-left: 1rem;
+  padding: 1rem 1rem 2.5rem; margin: 0 -1rem;
+  scrollbar-width: thin; scrollbar-color: var(--indigo) rgba(26,16,0,0.12);
+}
+.highlight-grid > .highlight-card { scroll-snap-align: start; }
+
+/* Text cover for events without photos yet */
+.event-cover {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.9rem;
+  aspect-ratio: 3 / 4; padding: 1.6rem;
+  background: var(--indigo); color: var(--white);
+  border-bottom: 10px solid var(--orange);
+  font-family: 'Montserrat', sans-serif;
+}
+.event-cover-name { font-weight: 900; font-size: 2rem; line-height: 1.05; letter-spacing: -0.02em; }
+.event-cover-name em { display: block; font-style: normal; color: var(--saffron); }
+.event-cover-by { font-weight: 700; font-size: 0.85rem; }
+.event-cover--hero { aspect-ratio: 3 / 2; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 4px; }
+.event-cover--hero .event-cover-name { font-size: clamp(2.2rem, 8vw, 4.6rem); }
 .highlight-card {
   display: flex; flex-direction: column;
   background: var(--white);
@@ -712,6 +750,9 @@ footer {
   border-radius: 4px;
 }
 .highlight-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Event posters: show in full on the article, match the photo cards' height in the row */
+.event-hero-img--poster { aspect-ratio: auto; max-width: 560px; }
+.highlight-media .highlight-poster { height: auto; aspect-ratio: 3 / 4; }
 
 /* ── PARTNERSHIPS ── */
 /* Warm off-white — intentionally outside the brand palette so the logo wall
@@ -804,7 +845,7 @@ footer {
   .footer-grid       { grid-template-columns: 1fr; gap: 2.5rem; }
   .meet-frame::after { display: none; }
   .about-grid             { grid-template-columns: 1fr; }
-  .highlight-grid         { grid-template-columns: 1fr; }
+  .highlight-grid         { --gap: 1.25rem; grid-auto-columns: min(82%, 340px); }
   .gallery-grid           { grid-template-columns: 1fr 1fr; }
   .press-featured         { grid-template-columns: 64px 1fr; }
   .press-featured-mark    { font-size: 6rem; }

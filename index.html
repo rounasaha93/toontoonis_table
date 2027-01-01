@@ -45,7 +45,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- ── STYLESHEET ── -->
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
 
   <!-- ── STRUCTURED DATA (JSON-LD) ── -->
   <script type="application/ld+json">
@@ -228,13 +228,48 @@
     <div class="events-block" id="events">
 
       <!-- Event Highlights -->
-      <div class="events-header reveal">
-        <p class="label">Event Highlights</p>
-        <h2 class="title">Moments at <em>the Table</em></h2>
+      <div class="events-header highlight-header reveal">
+        <div>
+          <p class="label">Event Highlights</p>
+          <h2 class="title">Moments at <em>the Table</em></h2>
+        </div>
+        <div class="highlight-nav" hidden>
+          <button type="button" class="highlight-btn" data-dir="-1" aria-label="Previous articles" aria-controls="highlight-scroller">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+          </button>
+          <button type="button" class="highlight-btn" data-dir="1" aria-label="More articles" aria-controls="highlight-scroller">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="highlight-grid">
+      <!-- Scrollable row: to add an article, copy a card to the top (newest first) -->
+      <div class="highlight-grid" id="highlight-scroller" role="region" aria-label="Event articles">
 
-        <a href="event-prh-grazing-table.html" class="highlight-card reveal d1" aria-label="A Full-Circle Moment: Curating a Grazing Table for Penguin Random House India">
+        <a href="event-legacy-spread.html" class="highlight-card reveal d1" aria-label="The Legacy Spread: Reimagining Bengali Heritage with P•TAL">
+          <div class="highlight-media">
+            <img src="assets/images/events/ptal/01.jpg" alt="Copper tumblers, marigolds and rose petals on a banana-leaf table at The Legacy Spread with P•TAL" loading="lazy">
+          </div>
+          <div class="highlight-info">
+            <h3 class="highlight-title">The Legacy Spread: Reimagining Bengali Heritage with P•TAL</h3>
+            <span class="highlight-link">Read the Story
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="event-streets-of-kolkata.html" class="highlight-card reveal d2" aria-label="Streets of Kolkata: Reimagining Bengali Street Food Through Creative Collaboration">
+          <div class="highlight-media">
+            <img class="highlight-poster" src="assets/images/events/streets-of-kolkata/01.jpg" alt="Streets of Kolkata in Gurgaon poster, with Chef Toonika and Chef Subhojit, at Cup of Joy" loading="lazy">
+          </div>
+          <div class="highlight-info">
+            <h3 class="highlight-title">Streets of Kolkata: Reimagining Bengali Street Food Through Creative Collaboration</h3>
+            <span class="highlight-link">Read the Story
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="event-prh-grazing-table.html" class="highlight-card reveal d3" aria-label="A Full-Circle Moment: Curating a Grazing Table for Penguin Random House India">
           <div class="highlight-media">
             <img src="assets/images/events/prh/02.jpg" alt="Grazing table for Penguin Random House India" loading="lazy">
           </div>
@@ -246,7 +281,7 @@
           </div>
         </a>
 
-        <a href="event-table-of-love.html" class="highlight-card reveal d2" aria-label="The Table of Love: A Modern Bengali Valentine's Day Supper Club">
+        <a href="event-table-of-love.html" class="highlight-card reveal d3" aria-label="The Table of Love: A Modern Bengali Valentine's Day Supper Club">
           <div class="highlight-media">
             <img src="assets/images/events/cumin/01.jpg" alt="The Table of Love Valentine's Day supper club" loading="lazy">
           </div>
@@ -648,6 +683,6 @@
 ══════════════════════════════════ -->
 <div id="site-footer"></div>
 
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/main.js?v=9"></script>
 </body>
 </html>
