@@ -732,7 +732,10 @@ footer {
 }
 /* Animation is attached only once the section scrolls into view (JS adds .in-view) */
 .logo-ticker.in-view .logo-track { animation: logo-ticker 60s linear infinite; }
+/* Fewer logos than Partners, so a shorter loop keeps the same scroll speed */
+.logo-ticker--press.in-view .logo-track { animation-duration: 26s; }
 .logo-ticker.in-view:hover .logo-track { animation-play-state: paused; }
+.press-ticker-label { margin-top: 4rem; margin-bottom: 1rem; }
 
 .logo-chip {
   flex: 0 0 auto;
